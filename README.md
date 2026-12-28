@@ -57,6 +57,24 @@ npm run dev
 - Configurar el proveedor Google en Supabase si deseas login con Google (requiere credenciales OAuth de Google Cloud).
 - Definir la Site URL / Redirect URLs en Supabase según donde despliegues la app.
 
+## Despliegue en Vercel
+
+`vercel.json` ya está configurado (Vite, build `npm run build`, salida `dist` y rewrite SPA para rutas como `/vehicles/:id`).
+
+1. Importa el repositorio de GitHub en [Vercel](https://vercel.com/new) y deja el preset **Vite** (o "Other", con `npm run build` y `dist`).
+2. En **Project Settings → Environment Variables**, añade para **Production, Preview y Development**:
+   - `VITE_SUPABASE_URL` = URL de tu proyecto Supabase
+   - `VITE_SUPABASE_ANON_KEY` = clave pública anon del proyecto
+   
+   No se incluyen credenciales en el repositorio: `.env` está en `.gitignore`.
+3. En **Supabase → Authentication → URL Configuration**:
+   - **Site URL**: `https://<tu-dominio>.vercel.app` (o tu dominio personalizado)
+   - **Redirect URLs**: añade `https://<tu-dominio>.vercel.app/**` y, para poder probar cada preview de Vercel, `https://*.vercel.app/**`
+   
+   La app usa `redirectTo: window.location.origin`, por lo que el callback de Google y la recuperación de contraseña funcionan tanto en producción como en previews siempre que el dominio esté en esa lista.
+4. Si aún no lo hiciste, ejecuta `supabase/schema.sql` en Supabase (incluye los `GRANT` al rol `authenticated`, políticas RLS y triggers) y verifica con `supabase/diagnose.sql`.
+5. Tras el primer deploy, abre la URL de Vercel, inicia sesión con Google y crea un vehículo de prueba.
+
 ## Scripts
 
 - `npm run dev` - desarrollo
