@@ -66,6 +66,8 @@ npm run dev
    - `VITE_SUPABASE_URL` = URL de tu proyecto Supabase
    - `VITE_SUPABASE_ANON_KEY` = clave pública anon del proyecto
    
+   También se aceptan `SUPABASE_URL` y `SUPABASE_ANON_KEY` (sin el prefijo `VITE_`) porque `vite.config.ts` incluye `envPrefix: ['VITE_', 'SUPABASE_']`. **Ambas variables deben usar el mismo prefijo** y estar asignadas a todos los entornos donde pruebes; después de cambiarlas, haz **Redeploy** para que se inyecten en el bundle.
+   
    No se incluyen credenciales en el repositorio: `.env` está en `.gitignore`.
 3. En **Supabase → Authentication → URL Configuration**:
    - **Site URL**: `https://<tu-dominio>.vercel.app` (o tu dominio personalizado)
