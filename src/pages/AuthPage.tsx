@@ -5,7 +5,6 @@ import { z } from 'zod'
 import { AlertCircle, Car, CheckCircle2, KeyRound, Mail, Wrench } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { Button, Card, FieldError, Input, Label, Spinner } from '../components/ui'
-import { supabaseConfigured } from '../lib/supabase'
 
 const loginSchema = z.object({
   email: z.string().email('Introduce un correo válido'),
@@ -128,13 +127,6 @@ export function AuthPage() {
                 : mode === 'register' ? 'Tu historial de mantenimiento, privado y siempre a mano.'
                 : 'Te enviaremos un enlace para restablecer tu contraseña.'}
             </p>
-
-            {/* {!supabaseConfigured && (
-              <div className="mt-5 flex gap-2 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800">
-                <AlertCircle size={16} className="shrink-0 mt-0.5" />
-                <span>Configura <code className="font-mono">.env</code> con tus credenciales de Supabase para habilitar el acceso.</span>
-              </div>
-            )} */}
 
             {(error || callbackError) && (
               <div className="mt-5 flex gap-2 rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-700">
